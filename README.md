@@ -178,6 +178,7 @@ O repositório disponibiliza as collections prontas para validação dos endpoin
 ├── DoceriaApi.postman_collection.json      # Collection de testes para o Postman
 ├── Program.cs                              # Configuração, Model (Doce), DbContext e Endpoints CRUD
 ├── DoceriaApi.csproj                       # Arquivo de projeto .NET 10
+├── Properties/launchSettings.json          # Porta padrão (http://localhost:5050)
 ├── appsettings.json                        # Connection string do SQLite (doceria.db)
 ├── appsettings.Development.json
 ├── .gitignore                              # Ignora bin/, obj/, *.db, *.db-shm, *.db-wal
@@ -189,7 +190,7 @@ O repositório disponibiliza as collections prontas para validação dos endpoin
 ## 🎬 Vídeo de Demonstração — AP2
 
 > 🔗 **Link público do vídeo:**  
-> **[https://youtu.be/qfxr5nxZGOU]**
+> **[https://youtu.be/qfxr5nxZGOU](https://youtu.be/qfxr5nxZGOU)**
 
 ### Roteiro apresentado no vídeo:
 1. **Apresentação**: Tema da Doceria Online (tipo iFood), organização das pastas do backend, frontend e collections de testes.

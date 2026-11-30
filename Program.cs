@@ -48,7 +48,7 @@ app.MapGet("/api", () => Results.Ok(new { mensagem = "A Doceria Gourmet API est�
 // CRUD da coleção Doces com persistência no banco SQLite via EF Core
 app.MapGet("/api/doces", async (ApiDbContext db) =>
 {
-    var doces = await db.Doces.AsNoTracking().ToListAsync();
+    var doces = await db.Doces.AsNoTracking().OrderBy(d => d.Id).ToListAsync();
     var resposta = doces.Select(doce => ToDto(doce));
     return Results.Ok(resposta);
 });
@@ -114,11 +114,7 @@ app.MapPut("/api/doces/{id:int}", async (int id, DoceInputDto entrada, ApiDbCont
     doce.Sabor = string.IsNullOrWhiteSpace(entrada.Sabor) ? null : entrada.Sabor.Trim();
     doce.Preco = entrada.Preco;
     doce.Descricao = entrada.Descricao.Trim();
-
-    if (!string.IsNullOrWhiteSpace(entrada.ImagemUrl))
-    {
-        doce.ImagemUrl = entrada.ImagemUrl.Trim();
-    }
+    doce.ImagemUrl = string.IsNullOrWhiteSpace(entrada.ImagemUrl) ? null : entrada.ImagemUrl.Trim();
 
     await db.SaveChangesAsync();
 

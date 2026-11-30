@@ -44,6 +44,19 @@ const errorPreco = document.getElementById("error-preco");
 const errorDescricao = document.getElementById("error-descricao");
 
 /**
+ * Escapa caracteres especiais HTML para renderização segura nos cards
+ */
+function escapeHtml(texto) {
+    if (texto === null || texto === undefined) return "";
+    return String(texto)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+/**
  * Formata um valor numérico para o padrão de moeda brasileiro (R$ 0,00)
  */
 function formatarMoeda(valor) {
@@ -143,11 +156,14 @@ function renderizarLista() {
         card.className = "doce-card";
         card.setAttribute("aria-label", `Doce ${doce.nome}`);
 
-        const saborBadge = doce.sabor 
-            ? `<span class="flavor-badge">${doce.sabor}</span>` 
+        const saborBadge = doce.sabor
+            ? `<span class="flavor-badge">${escapeHtml(doce.sabor)}</span>`
             : "";
 
-        const imgUrl = doce.imagemUrl || IMAGEM_PADRAO;
+        const imgUrl = escapeHtml(doce.imagemUrl || IMAGEM_PADRAO);
+        const nomeEscapado = escapeHtml(doce.nome);
+        const categoriaEscapada = escapeHtml(doce.categoria);
+        const descricaoEscapada = escapeHtml(doce.descricao);
 
         card.innerHTML = `
             <div>
@@ -157,23 +173,23 @@ function renderizarLista() {
                 </div>
                 <div class="card-image-container">
                     <img src="${imgUrl}" 
-                         alt="Foto de ${doce.nome}" 
+                         alt="Foto de ${nomeEscapado}" 
                          class="doce-image" 
                          loading="lazy"
                          onerror="this.onerror=null; this.src='${IMAGEM_PADRAO}';">
                 </div>
-                <h3 class="card-name">${doce.nome}</h3>
+                <h3 class="card-name">${nomeEscapado}</h3>
                 <div class="card-tags">
-                    <span class="category-badge ${getCategoryClass(doce.categoria)}">${doce.categoria}</span>
+                    <span class="category-badge ${getCategoryClass(doce.categoria)}">${categoriaEscapada}</span>
                     ${saborBadge}
                 </div>
-                <p class="card-desc">${doce.descricao}</p>
+                <p class="card-desc">${descricaoEscapada}</p>
             </div>
             <div class="card-actions">
-                <button type="button" class="btn btn-edit" data-id="${doce.id}" aria-label="Visualizar e editar ${doce.nome}">
+                <button type="button" class="btn btn-edit" data-id="${doce.id}" aria-label="Visualizar e editar ${nomeEscapado}">
                     Visualizar / Editar
                 </button>
-                <button type="button" class="btn btn-delete" data-id="${doce.id}" aria-label="Excluir ${doce.nome}">
+                <button type="button" class="btn btn-delete" data-id="${doce.id}" aria-label="Excluir ${nomeEscapado}">
                     Excluir
                 </button>
             </div>
@@ -215,6 +231,10 @@ async function carregarParaEdicao(id) {
         groupIdDisplay.style.display = "flex";
 
         inputNome.value = doce.nome;
+        if (doce.categoria && !Array.from(selectCategoria.options).some(opt => opt.value === doce.categoria)) {
+            const extraOption = new Option(doce.categoria, doce.categoria);
+            selectCategoria.add(extraOption);
+        }
         selectCategoria.value = doce.categoria;
         inputSabor.value = doce.sabor || "";
         inputPreco.value = doce.preco;
