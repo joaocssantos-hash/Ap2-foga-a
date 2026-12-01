@@ -173,7 +173,3 @@ A Collection oficial fica na pasta **`bruno/`**:
 
 ## 🎬 Vídeo de demonstração — AS
 
-> 🔗 **Link público do vídeo da AS:**  
-> **[INSIRA_AQUI_O_LINK_PUBLICO_DO_VIDEO_DA_AS]**
->
-> *(Substitua pelo link público do vídeo novo da AS após publicar e testar em janela anônima. O vídeo anterior da AP2 era: `https://youtu.be/qfxr5nxZGOU`.)*
