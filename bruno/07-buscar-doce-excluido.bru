@@ -1,11 +1,11 @@
 meta {
-  name: 07 - Buscar Doce Inexistente
+  name: 07 - Buscar Doce Excluído (404)
   type: http
   seq: 8
 }
 
 get {
-  url: {{baseUrl}}/api/doces/9999
+  url: {{baseUrl}}/api/doces/{{doceId}}
   body: none
   auth: none
 }

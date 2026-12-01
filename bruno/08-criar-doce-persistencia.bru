@@ -1,0 +1,37 @@
+meta {
+  name: 08 - Criar Segundo Doce (Persistência)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/doces
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "nome": "Torta de Limão Siciliano",
+    "categoria": "Tortas",
+    "sabor": "Limão Siciliano",
+    "preco": 17.90,
+    "descricao": "Massa sablée crocante recheada com creme cítrico de limão siciliano e merengue maçaricado.",
+    "imagemUrl": "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=500&q=80"
+  }
+}
+
+vars:pre-request {
+  baseUrl: http://localhost:5050
+}
+
+script:post-response {
+  if (res.status === 201 && res.body && res.body.id) {
+    bru.setVar("docePersistidoId", res.body.id);
+    try { bru.setEnvVar("docePersistidoId", String(res.body.id)); } catch (e) {}
+  }
+}

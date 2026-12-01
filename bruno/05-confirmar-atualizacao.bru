@@ -1,11 +1,11 @@
 meta {
-  name: 02 - Buscar Doce por ID
+  name: 05 - Confirmar Atualização por ID
   type: http
-  seq: 3
+  seq: 6
 }
 
 get {
-  url: {{baseUrl}}/api/doces/1
+  url: {{baseUrl}}/api/doces/{{doceId}}
   body: none
   auth: none
 }

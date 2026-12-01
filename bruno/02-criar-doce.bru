@@ -1,7 +1,7 @@
 meta {
-  name: 03 - Criar Doce
+  name: 02 - Criar Doce
   type: http
-  seq: 4
+  seq: 3
 }
 
 post {
@@ -27,4 +27,11 @@ body:json {
 
 vars:pre-request {
   baseUrl: http://localhost:5050
+}
+
+script:post-response {
+  if (res.status === 201 && res.body && res.body.id) {
+    bru.setVar("doceId", res.body.id);
+    try { bru.setEnvVar("doceId", String(res.body.id)); } catch (e) {}
+  }
 }
